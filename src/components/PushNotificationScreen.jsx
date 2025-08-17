@@ -12,8 +12,14 @@ export function PushNotificationScreen({
   onDismiss 
 }) {
   return (
-    <div className="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
-      <Card className="w-full max-w-sm mx-auto animate-in slide-in-from-bottom-4">
+    <div 
+      className="fixed inset-0 bg-black/50 flex items-center justify-center p-4 push-notification-modal"
+      style={{ zIndex: 10000 }}
+    >
+      <Card 
+        className="w-full max-w-sm mx-auto animate-in slide-in-from-bottom-4 relative"
+        style={{ zIndex: 10001 }}
+      >
         <CardHeader className="pb-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-2">
