@@ -3,6 +3,29 @@
 :root {
   --background: #ffffff;
   --foreground: #171717;
+  
+  /* ここにz-index変数を追加 ⬇️ */
+  /* Base Layers (0-99) */
+  --z-base: 0;
+  --z-below: -1;
+  
+  /* Content Layers (100-999) */
+  --z-content: 100;
+  --z-card: 200;
+  --z-sidebar: 300;
+  
+  /* Interactive Layers (1000-9999) */
+  --z-dropdown: 1000;
+  --z-sticky: 1100;
+  --z-overlay: 1200;
+  --z-modal: 1300;
+  --z-popover: 1400;
+  --z-tooltip: 1500;
+  
+  /* System Layers (10000+) */
+  --z-notification: 10000;
+  --z-loading: 10100;
+  --z-debug: 10200;
 }
 
 @theme inline {
@@ -23,4 +46,127 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+}
+
+/* 
+==============================================
+Z-INDEX コンポーネント管理
+==============================================
+*/
+
+/* Radix UI コンポーネント */
+[data-radix-popper-content-wrapper],
+[data-slot="select-content"],
+[data-radix-select-content] {
+  z-index: var(--z-dropdown) !important;
+}
+
+[data-slot="popover-content"],
+[data-radix-popover-content] {
+  z-index: var(--z-popover) !important;
+}
+
+[data-slot="dialog-content"],
+[data-radix-dialog-content] {
+  z-index: var(--z-modal) !important;
+}
+
+[data-radix-dialog-overlay] {
+  z-index: calc(var(--z-modal) - 1) !important;
+}
+
+[data-slot="tooltip-content"],
+[data-radix-tooltip-content] {
+  z-index: var(--z-tooltip) !important;
+}
+
+[data-radix-dropdown-menu-content] {
+  z-index: var(--z-dropdown) !important;
+}
+
+/* アプリケーション固有のコンポーネント */
+.bottom-navigation,
+.bottom-nav {
+  position: fixed;
+  z-index: var(--z-sticky);
+}
+
+.header,
+.top-navigation,
+.navbar {
+  position: sticky;
+  z-index: var(--z-sticky);
+}
+
+.sidebar,
+.drawer {
+  z-index: var(--z-sidebar);
+}
+
+.card,
+.card-container {
+  z-index: var(--z-card);
+}
+
+.overlay,
+.backdrop {
+  z-index: var(--z-overlay);
+}
+
+.notification,
+.toast,
+.alert-modal {
+  z-index: var(--z-notification);
+}
+
+.loading-overlay,
+.spinner-overlay {
+  z-index: var(--z-loading);
+}
+
+/* 
+==============================================
+ユーティリティクラス
+==============================================
+*/
+.z-content { z-index: var(--z-content) !important; }
+.z-card { z-index: var(--z-card) !important; }
+.z-sidebar { z-index: var(--z-sidebar) !important; }
+.z-dropdown { z-index: var(--z-dropdown) !important; }
+.z-sticky { z-index: var(--z-sticky) !important; }
+.z-overlay { z-index: var(--z-overlay) !important; }
+.z-modal { z-index: var(--z-modal) !important; }
+.z-popover { z-index: var(--z-popover) !important; }
+.z-tooltip { z-index: var(--z-tooltip) !important; }
+.z-notification { z-index: var(--z-notification) !important; }
+.z-loading { z-index: var(--z-loading) !important; }
+
+/* 
+==============================================
+開発・デバッグ用
+==============================================
+*/
+.debug-z-index * {
+  position: relative;
+}
+
+.debug-z-index *::before {
+  content: "z:" attr(data-z-index);
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  background: #ff0000;
+  color: white;
+  font-size: 10px;
+  font-family: monospace;
+  padding: 1px 3px;
+  border-radius: 2px;
+  pointer-events: none;
+  z-index: 999999;
+  line-height: 1;
+}
+
+/* 本番環境ではデバッグ表示を無効化 */
+.production .debug-z-index *::before {
+  display: none;
 }
